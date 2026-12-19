@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Ilves",
+    "a": 24,
+    "b": 0,
+    "k": 0,
+    "text": "Paljastus • Jos kentällä on yhteensä pariton määrä kortteja (Ilves mukaan lukien), voit palauttaa kortin poistopakasta käteen."
+  },
+  {
+    "name": "Kelo",
+    "a": 0,
+    "b": 24,
+    "k": 1,
+    "text": "Palautus • Voit vaihtaa yhden hyökkäysasennossa olevan kortin puolustusasentoon."
+  },
+  {
+    "name": "Huuru",
+    "a": 18,
+    "b": 18,
+    "k": 2,
+    "text": "Näkyvissä • Jokainen kortti, jonka asento vaihtuu, tuhoutuu. Tämä koskee myös parivaihdon molempia kortteja ja Huurua itseään."
+  },
+  {
+    "name": "Tunturi",
+    "a": 0,
+    "b": 24,
+    "k": 3,
+    "text": "Paljastus • Jos kädessäsi on vielä vähintään 4 korttia, voit laittaa niistä 2 poistopakkaan ja pelata sitten yhden näkyviin ja yhden piiloon."
+  },
+  {
+    "name": "Kuura",
+    "a": 18,
+    "b": 18,
+    "k": 4,
+    "text": "Paljastus • Voit laittaa yhden käsikortin poistopakkaan. Sen jälkeen voit vaihtaa yhden kenttäkortin asentoa."
+  },
+  {
+    "name": "Naali",
+    "a": 24,
+    "b": 0,
+    "k": 5,
+    "text": "Paljastus • Jos aloitit toisena, voit vaihtaa yhden kenttäkortin asentoa."
+  },
+  {
+    "name": "Otava",
+    "a": 0,
+    "b": 0,
+    "k": 6,
+    "text": "Kun Otava siirtyy kädestä poistopakkaan, voit vuoron lopussa vaihtaa yhden kenttäkortin asentoa. Pelaaminen kentälle ei käynnistä kykyä."
+  },
+  {
+    "name": "Korppi",
+    "a": 18,
+    "b": 18,
+    "k": 7,
+    "text": "Tuhoutuessa • Vastustajan on palautettava kortti. Jos hän palauttaa, voit palauttaa yhden, myös Korpin."
+  },
+  {
+    "name": "Pohjola",
+    "a": 0,
+    "b": 0,
+    "k": 8,
+    "text": "Tuhoutuessa • Voit palauttaa yhden muun kortin poistopakasta."
+  },
+  {
+    "name": "Roihu",
+    "a": 24,
+    "b": 0,
+    "k": 0,
+    "text": "Jokaisella omalla vuorolla Roihu hyökkää ensimmäisen iskunsa jälkeen uudelleen, jos se on yhä näkyvissä hyökkäysasennossa."
+  },
+  {
+    "name": "Hiillos",
+    "a": 0,
+    "b": 24,
+    "k": 1,
+    "text": "Tuhoutuessa • Jos aloitit toisena, voit palauttaa yhden muun kortin."
+  },
+  {
+    "name": "Kipinä",
+    "a": 24,
+    "b": 0,
+    "k": 2,
+    "text": "Tuhoutuessa • Jos Kipinä on tuhoutumishetkellä hyökkäysasennossa, voit tuhota yhden näkyvän kortin. Asennonvaihdossa ratkaisee uusi asento."
+  },
+  {
+    "name": "Laava",
+    "a": 17,
+    "b": 19,
+    "k": 3,
+    "text": "Tuhoutuessa • Vuorossa olevasta alkaen kumpikin uhraa yhden oman kenttäkortin, jos mahdollista."
+  },
+  {
+    "name": "Säde",
+    "a": 15,
+    "b": 15,
+    "k": 4,
+    "text": "Paljastus • Anna yhdelle kenttäkortille +3 hyökkäystä ja +9 puolustusta vuoron loppuun."
+  },
+  {
+    "name": "Kajo",
+    "a": 0,
+    "b": 24,
+    "k": 5,
+    "text": "Paljastus • Jos jokin muu kortti on tuhoutunut tällä vuorolla, voit palauttaa yhden kortin."
+  },
+  {
+    "name": "Aurinko",
+    "a": 13,
+    "b": 23,
+    "k": 6,
+    "text": "Näkyvissä • Muut omat tämän jälkeen paljastuvat kortit saavat +6 hyökkäystä vuoron loppuun."
+  },
+  {
+    "name": "Loimu",
+    "a": 12,
+    "b": 0,
+    "k": 7,
+    "text": "Kun Loimu voittaa taistelun hyökkääjänä tai hyökkäyksen kohteena ja jää kentälle, voit pelata yhden käsikortin näkyviin puolustukseen. Tasapeli ei riitä."
+  },
+  {
+    "name": "Kekäle",
+    "a": 0,
+    "b": 0,
+    "k": 8,
+    "text": "Paljastus puolustusasennossa • Jos kädessäsi on vielä vähintään 2 korttia, voit pelata niistä 2 näkyviin. Näistä kentälle jääneet tuhoutuvat vuoron lopussa."
+  }
+]

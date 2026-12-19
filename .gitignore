@@ -1,0 +1,9 @@
+# Seuraa vain verkkopelin tiedostoja ja tätä listaa.
+/*
+!/.gitignore
+!/index.html
+!/cards.json
+!/app.webmanifest
+!/sw.js
+!/192.png
+!/512.png

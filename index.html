@@ -1,0 +1,532 @@
+<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revontulet 0.5</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="192.png">
+<style>
+*{box-sizing:border-box}html{background:#071525;color:#f5fbff;font:16px/1.35 system-ui}body{margin:0 auto;padding:10px 16px;max-width:1180px;min-height:100dvh;background:radial-gradient(ellipse at 25% 0%,#14505688,transparent 58%)}
+button{color:inherit;background:#183245;border:1px solid #87aac34d;font:inherit;border-radius:10px;padding:10px 13px;cursor:pointer;touch-action:manipulation}button:hover,button:focus-visible{border-color:white}header,.top,.bar,footer{display:flex;align-items:center;gap:8px}header{border-bottom:1px solid #ffffff27;padding-bottom:8px}h1{font:30px Georgia;margin:0 auto 0 0;color:#a6f6dd}h1 small{font:13px system-ui;color:#b1ccdb}h2{font-size:21px;margin:1px 0}.top,footer{justify-content:space-between;margin:9px 0}.top small{color:#a7c7d7;letter-spacing:1px;font-size:12px}
+.layout{display:grid;grid-template-columns:1.75fr 1fr;gap:14px}section,aside{border-radius:18px;border:1px solid #91bfc339;padding:10px 14px;background:#0a1c2ccc}section{background:linear-gradient(150deg,#35253688,#0c2135 48%,#10434988)}.bar span{margin-left:auto;color:#dfebf7}.bar{font-size:15px}.bar button,header button,footer button{padding:7px 10px}.board,.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.board>*{height:clamp(99px,16vh,148px)}.slot{border:1px dashed #92afc460;border-radius:11px;display:grid;place-items:center;color:#97b1c8;font-size:15px;background:#06152155}.open{border:2px dashed #7ee9cd;color:#abffeb;background:#165549;font-weight:bold}.divide{text-align:center;background:linear-gradient(transparent 46%,#80d9ce44 50%,transparent 55%);color:#89cfc5;font-size:14px}.hand{grid-template-columns:repeat(9,1fr);margin:14px 0}.cold{color:#92edd7}.warm{color:#ffcb98}.card{display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;padding:5px 1px;border-color:#76d6c48c;background:linear-gradient(145deg,#185053,#102438);font-size:16px}.warm.card{background:linear-gradient(145deg,#694239,#302438);border-color:#f5c08b88}.veil{border-style:dashed;background:repeating-linear-gradient(45deg,#16283b,#16283b 6px,#1c344b 7px,#1c344b 9px)!important}.card svg{width:100%;height:clamp(40px,8vh,80px);min-height:0}.card span{color:white;white-space:nowrap;font-size:15px}.focus{outline:3px solid #ffe4a3;outline-offset:1px}.card small{font-size:13px;color:white}.mint,.amber{color:#061e2b;background:#90efd2;font-weight:650}.amber{background:#ffcf94}aside{display:flex;flex-direction:column;justify-content:space-between;gap:6px}.controls{line-height:1.5}.controls b{color:#98f7dc}nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}nav button{padding:9px;font-size:15px}.events,footer{font-size:14px;color:#acc6d8}.events p{margin:5px 0}.events p:first-child{color:white}dialog{background:#102739;color:white;border:1px solid #638197;border-radius:17px;width:min(520px,96vw);max-height:86dvh}dialog::backdrop{background:#020a16ce}dialog button{margin:4px}h3{color:#94ead9}
+@media(max-width:900px){body{padding:8px}.layout{grid-template-columns:1.45fr 1fr;gap:8px}.hand{gap:5px}.card,.card span{font-size:13px}.bar{font-size:13px}section,aside{padding:8px}.controls,nav button{font-size:14px}}
+@media(max-width:700px){.layout{display:flex;flex-direction:column}h1{font-size:21px}button{font-size:14px}h2{font-size:17px}.board>*{height:80px}.board .card svg{height:22px}.card small{font-size:11px}.hand{grid-template-columns:repeat(5,1fr);margin:9px 0}.hand svg{height:32px}.bar button{font-size:12px;padding:5px}.events p:not(:first-child){display:none}.divide{line-height:9px}aside{gap:0}.card span{font-size:12px}.top{margin:5px 0}.events p{margin:2px 0}.board{margin:4px 0}nav button{padding:7px}footer{font-size:12px}.bar{gap:3px}.card{font-size:12px}.slot{font-size:13px}}
+.board{display:flex;flex-wrap:wrap;justify-content:center}.board .card{width:clamp(90px,27%,160px)}.board .slot{width:100%;border:0}.group{flex-basis:100%}.bar{flex-wrap:wrap}.bar span{font-size:13px}@media(max-width:700px){.bar span{font-size:11px}.bar button{font-size:11px}.board .card{width:30%}}header{flex-wrap:wrap}nav{max-height:38vh;overflow:auto}dialog b{color:#8fefd4}.card span{font-size:clamp(11px,1.55vw,16px)}@media(max-width:700px){header button{padding:7px 5px;font-size:12px}header{gap:4px}h1{font-size:18px}.hand .card span{font-size:11px}.hand{grid-template-columns:repeat(4,1fr)}} .setup fieldset{border:none;margin:20px 0;padding:0;min-width:0}.setup legend{font-weight:650;color:#95efd7;margin-bottom:8px;padding:0}.setup .options{display:flex;flex-wrap:wrap;gap:6px}.setup label{display:flex;align-items:center;gap:6px;flex:1 0 auto;padding:12px 9px;border-radius:10px;background:#0b1c2b;border:1px solid #406074;cursor:pointer}.setup input{margin:0;accent-color:#83edcf;width:17px;height:17px}.setup label:has(:checked){background:#174846;border-color:#83edcf}.setup .buttons{display:flex;gap:8px}.setup button{margin:0}.setup .mint{flex:1}@media(max-width:450px){.setup .starter{display:grid}}nav.positions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px;max-height:none;overflow:visible}nav.positions button{width:100%;margin:0;min-height:44px;padding:8px 3px;line-height:1.25}nav.positions button:last-child{grid-column:1/-1;margin-top:3px}.controls.selected-card{display:flex;flex-direction:column}.selected-card nav{order:-1;margin-top:0}.selected-card .description{margin-top:10px;overflow-wrap:anywhere}.selected-card:has(nav.positions) .description{height:6em;overflow-y:auto;scrollbar-gutter:stable}@media(max-width:900px){.selected-card:has(nav.positions) .description{height:7.5em}}.top,.controls{overflow-anchor:none}#cardtip{position:fixed;z-index:1000;width:min(310px,calc(100vw - 20px));padding:12px 15px;line-height:1.45;font-size:15px;color:#fff;background:#081929;border:1px solid #78cbbb;border-radius:12px;box-shadow:0 6px 26px #0009;pointer-events:none;overflow-wrap:anywhere}#cardtip b{color:#92edd7}.card{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.board .card .mode{display:flex;width:100%;height:28px;flex:none;position:relative;align-items:center;justify-content:center;color:#fff;font-size:16px;line-height:1}.board .card .mode svg{position:absolute;width:28px;height:28px;box-sizing:border-box;padding:3px;border-radius:8px;border:1px solid currentColor}.mode.attack svg{left:4px;color:#ffaca7;background:#622831}.mode.guard svg{right:4px;color:#a6d9ff;background:#123f70}.board .card:has(.attack){box-shadow:inset 4px 0 #f37f7a}.board .card:has(.guard){box-shadow:inset -4px 0 #73bbff}.board .card .mode+ b{line-height:1.15}.board .card>svg{flex:1;min-height:0}.board .card .mode i{font-style:normal;letter-spacing:1px}.mode.attack i{padding-left:20px}.mode.guard i{padding-right:20px}@media(max-width:700px){.board .card .mode{height:21px;font-size:13px}.board .card .mode svg{width:21px;height:21px;padding:1px}.board .card{padding-block:3px}}.turnbuttons{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.turnbuttons button{min-height:44px}.turnbuttons button:disabled{opacity:.48;cursor:default}@media(max-width:700px){.top{flex-wrap:wrap}.turnbuttons{width:100%}.turnbuttons button{flex:1}}</style>
+<header><h1>✧ Revontulet <small>0.5</small></h1><button onclick="catalog()">Kortit</button><button onclick="help()">Ohjeet</button><button onclick="choose()">Uusi peli</button></header>
+<main id="game">Ladataan kortteja…</main><div id="cardtip" role="tooltip" hidden></div><dialog id="popup"></dialog>
+<script>
+function icon(k){
+ let lines=''
+ for(let i=0;i<6;i++)lines+='<g transform="rotate('+60*i+')"><path d="M0 -39 L'+(5+k)+' -18 0 -7 -'+(5+k)+' -18Z" fill="currentColor" fill-opacity=".15"/><path d="M0 -7V-34 M-7 -26L0 -'+(16+k)+' 7 -26"/></g>'
+ return '<svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><circle r="43" opacity=".3"/><g transform="rotate('+k*9+')">'+lines+'</g><circle r="'+(3+k/2)+'" fill="currentColor"/></svg>'
+}
+const teams=['Pohjoinen','Etelä']
+let s,C
+function init(t,first=0){
+ choices=flow=checkpoint=null;trail=[]
+ const side=n=>({h:C.map((_,i)=>i).slice(n*9,n*9+9),f:Array(9).fill(null),g:[]})
+ s={t,plan:Math.floor(Math.random()*4),p:[side(t),side(1-t)],turn:1,j:first,active:first,second:1-first,after:[],fallen:[],uid:0,log:[],end:'',hit:false}
+ begin()
+}
+function note(msg){s.log.unshift(s.turn+' · '+msg);s.log.length=Math.min(100,s.log.length)}
+function begin(){
+ s.prep=true
+ for(const x of s.p[s.j].f)if(x)x.used=false
+ note(s.j?'Kone aloittaa vuoronsa.':'Sinun vuorosi.')
+}
+function protectedBy(p){return p.f.some(x=>x&&(x.d||x.hide))}
+let flow,choices,checkpoint,trail=[]
+const field=j=>s.p[j].f.filter(Boolean), board=()=>[...field(s.active),...field(1-s.active)]
+const here=x=>x&&s.p[x.j].f.includes(x), who=j=>j?'Kone':'Sinä',visible=i=>board().some(x=>x.i===i&&!x.hide)
+const nameOf=(x,j=0)=>x.hide&&x.j!==j?'Piilo '+(s.p[x.j].f.indexOf(x)+1):C[x.i].name
+const val=x=>(x.d?C[x.i].b+x.db:C[x.i].a+x.da)
+function remove(a,i){if(!a.includes(i))throw Error('Kortti puuttuu');a.splice(a.indexOf(i),1)}
+function* ask(j,title,items,optional=true){
+ if(!items.length)return null
+ if(optional)items.push({label:'Ohita',value:null,score:0})
+ const n=yield {j,title,items}
+ return items[n].value
+}
+function* selectCard(j,title,ids,optional=true,cheap=false){
+ return yield* ask(j,title,ids.map(i=>({label:C[i].name+' '+C[i].a+'/'+C[i].b,value:i,score:cheap?(i===6?80:60-C[i].a-C[i].b):1+C[i].a+C[i].b})),optional)
+}
+function* target(j,title,list,kind,opt=true){
+ return yield* ask(j,title,list.map(x=>{
+ const own=x.j===j,v=own||!x.hide?val(x):16
+ let score=kind==='buff'?(own?10+v:-5):kind==='kill'?own?-v-1:v+1:kind==='sac'?60-v:kind==='attack'?30-v:(own?1:-1)*(x.d?-2:2)
+ if(kind==='twist'&&visible(2))score=own?-10:15
+ return {label:(x.j?'Kone · ':'Oma · ')+nameOf(x)+' · '+(x.d?'P':'H'),value:x,score}
+ }),opt)
+}
+function discard(j,i){
+ remove(s.p[j].h,i);s.p[j].g.push(i);note(who(j)+' · '+C[i].name+' kädestä poistopakkaan.')
+ if(i===6)s.after.push({j})
+}
+function* restore(j,i){
+ remove(s.p[j].g,i);s.p[j].h.push(i);note((j?'Kone palautti kortin ':'Palautit kortin ')+C[i].name+'.')
+ if(i===1)yield* twist(j,'Kelo · Vaihda hyökkääjä puolustukseen',board().filter(x=>!x.d))
+}
+function* recover(j,title,exclude=-1,opt=true){
+ let i=yield* selectCard(j,title,s.p[j].g.filter(k=>k!==exclude),opt)
+ if(i==null)return false
+ yield* restore(j,i);return true
+}
+function* turnCards(xs){
+ const fog=visible(2)
+ for(let x of xs){x.d=!x.d;note(who(x.j)+' · '+nameOf(x)+(x.d?' puolustukseen.':' hyökkäykseen.'))}
+ if(fog){note('Huuru · Asennonvaihto tuhoaa kortit.');yield* slay(xs)}
+}
+function* twist(j,title,list=board()){
+ let x=yield* target(j,title,list,'twist')
+ if(x)yield* turnCards([x])
+}
+function* resolveTogether(tasks){
+ for(const j of [s.active,1-s.active]){
+ const remaining=tasks.filter(t=>t.j===j)
+ while(remaining.length){
+ const next=remaining.length===1?remaining[0]:yield* ask(j,'Samanaikaiset kyvyt · Valitse ensin ratkaistava',remaining.map(t=>({label:C[t.i].name,value:t,score:1})),false)
+ remaining.splice(remaining.indexOf(next),1)
+ if(tasks.length>1)note('Ratkaistaan · '+C[next.i].name)
+ yield* next.run()
+ }
+ }
+}
+function* slay(xs,winner=null){
+ const dead=xs.filter(here).sort((a,b)=>Number(b.j===s.active)-Number(a.j===s.active))
+ for(const x of dead){
+ const p=s.p[x.j];p.f[p.f.indexOf(x)]=null;p.g.push(x.i);s.fallen.push(x.i)
+ note(who(x.j)+' · '+C[x.i].name+' tuhoutui.')
+ }
+ const effects=dead.filter(({i,j,d})=>i===7||i===8||i===10&&j===s.second||i===11&&!d||i===12)
+ const tasks=effects.map(x=>({j:x.j,i:x.i,run:()=>onDeath(x)}))
+ if(winner?.i===16&&here(winner)&&!winner.hide)tasks.push({j:winner.j,i:16,run:function*(){
+ if(here(winner)&&!winner.hide)yield* bonusPlay(winner.j,'Loimu · Pelaa puolustaja',false,true,true)
+ }})
+ yield* resolveTogether(tasks)
+}
+function* onDeath({i,j,d}){
+ if(i===7&&(yield* recover(1-j,'Korppi · Palauta kortti',-1,false)))yield* recover(j,'Korppi · Palauta oma kortti')
+ if(i===8||i===10&&j===s.second)yield* recover(j,C[i].name+' · Palauta muu kortti',i)
+ if(i===11&&!d){
+ let z=yield* target(j,'Kipinä · Tuhoa näkyvä kortti',board().filter(y=>!y.hide),'kill')
+ if(z)yield* slay([z])
+ }
+ if(i===12)for(let k of [s.active,1-s.active]){
+ let z=yield* target(k,'Laava · Valitse uhrattava kortti',field(k),'sac',false)
+ if(z)yield* slay([z])
+ }
+}
+function* bonusPlay(j,title,hide,optional,defOnly=false,temp=false){
+ const opts=[]
+ for(let i of s.p[j].h)for(let d of defOnly?[true]:[false,true])opts.push({label:C[i].name+' · '+(d?'Puolustus':'Hyökkäys'),value:{i,d},score:1+(d?C[i].b:C[i].a)})
+ let m=yield* ask(j,title,opts,optional)
+ if(!m)return false
+ yield* put(j,m.i,m.d,hide,temp);return true
+}
+function* put(j,i,d,hide,temp=false){
+ let p=s.p[j];remove(p.h,i)
+ const x={i,j,d,hide,used:false,da:0,db:0,id:++s.uid}
+ p.f[p.f.indexOf(null)]=x
+ if(temp)s.after.push({id:x.id})
+ note(who(j)+' · '+(hide?'Piilokortti':C[i].name)+(d?' puolustukseen.':' hyökkäykseen.'))
+ if(!hide)yield* summon(x)
+}
+function* summon(x){
+ const {j,i}=x,p=s.p[j]
+ x.hide=false
+ if(i!==15&&field(j).some(y=>y.i===15&&!y.hide)){x.da+=6;note('Aurinko · '+C[i].name+' +6 hyökkäystä.')}
+ if(i===0&&board().length%2)yield* recover(j,'Ilves · Palauta kortti')
+ if(i===3&&p.h.length<4)note('Tunturi · Tarvitaan vähintään 4 käsikorttia. Kädessä '+p.h.length+'.')
+ if(i===17&&x.d&&p.h.length<2)note('Kekäle · Tarvitaan vähintään 2 käsikorttia. Kädessä '+p.h.length+'.')
+ if(i===3&&p.h.length>=4){
+ let a=yield* selectCard(j,'Tunturi · Poista 1/2',p.h,true,true)
+ if(a!=null){
+ discard(j,a);discard(j,yield* selectCard(j,'Tunturi · Poista 2/2',p.h,false,true))
+ yield* bonusPlay(j,'Tunturi · Pelaa näkyviin',false,false)
+ yield* bonusPlay(j,'Tunturi · Pelaa piiloon',true,false)
+ }}
+ if(i===4){
+ let a=yield* selectCard(j,'Kuura · Laita käsikortti poistopakkaan',p.h,true,true)
+ if(a!=null){discard(j,a);yield* twist(j,'Kuura · Vaihda asentoa')}
+ }
+ if(i===5&&j===s.second)yield* twist(j,'Naali · Vaihda asentoa')
+ if(i===14&&s.fallen.some(k=>k!==i))yield* recover(j,'Kajo · Palauta kortti')
+ if(i===13){
+ let z=yield* target(j,'Säde · Valitse vahvistettava kortti',board(),'buff',false)
+ z.da+=3;z.db+=9;note('Säde · '+nameOf(z)+' +3 / +9 vuoron loppuun.')
+ }
+ if(i===17&&x.d&&p.h.length>=2&&(yield* bonusPlay(j,'Kekäle · Pelaa 1/2 vuoron ajaksi',false,true,false,true)))yield* bonusPlay(j,'Kekäle · Pelaa 2/2 vuoron ajaksi',false,false,false,true)
+}
+function* strike(x,y,extra=false){
+ const j=x.j,q=s.p[1-j]
+ if(x.hide)yield* summon(x)
+ if(!here(x))return
+ if(!y&&protectedBy(q))y=yield* target(j,'Valitse suojaava kortti',field(1-j).filter(z=>z.hide||z.d),'attack',false)
+ if(!y){
+ note(C[x.i].name+' · Suora isku!')
+ if(!q.h.length){s.end=j?'Kone voitti':'Voitit!';note(s.end);return}
+ discard(1-j,yield* selectCard(1-j,'Suora osuma · Valitse poistettava kortti',q.h,false,true))
+ }else if(here(y)){
+ if(y.hide)yield* summon(y)
+ if(here(x)&&here(y)){
+ let a=val(x),b=val(y)
+ note(C[x.i].name+' '+a+' – '+b+' '+C[y.i].name)
+ yield* slay(a===b?[x,y]:a>b?[y]:[x],a===b?null:a>b?x:y)
+ }}
+ if(!extra&&x.i===9&&here(x)&&!x.d&&!s.end){
+ const list=field(1-j).map(z=>({label:nameOf(z),value:z,score:25-(z.hide?16:val(z))}))
+ if(!protectedBy(q))list.push({label:'Suora isku',value:null,score:35})
+ const z=yield* ask(j,'Roihu · Toinen isku',list,false)
+ yield* strike(x,z,true)
+ }
+}
+function* run(m){
+ const {op,i,l,k}=m,j=s.active,p=s.p[j],x=p.f[l]
+ if(op==='pass'){
+ while(s.after.length){
+ const pending=s.after.splice(0),tasks=[]
+ for(const t of pending.filter(t=>!t.id))tasks.push({j:t.j,i:6,run:()=>twist(t.j,'Otava · Vaihda asentoa vuoron lopussa')})
+ for(const j of [s.active,1-s.active]){
+ const ids=board().filter(x=>x.j===j&&pending.some(t=>t.id===x.id)).map(x=>x.id)
+ if(ids.length)tasks.push({j,i:17,run:()=>slay(field(j).filter(x=>ids.includes(x.id)))})
+ }
+ yield* resolveTogether(tasks)
+ }
+ for(let z of board())z.da=z.db=0
+ s.fallen=[];s.j=s.active=1-j;s.turn++;begin();return
+ }
+ s.prep=false
+ if(op==='put')return yield* put(j,i,m.d,m.hide)
+ if(op==='raise')return yield* restore(j,i)
+ x.used=true
+ if(op==='switch')yield* turnCards([x,s.p[m.side].f[k]])
+ else yield* strike(x,s.p[1-j].f[k])
+}
+function resume(result){
+ choices=result.done?null:result.value
+ s.j=choices?choices.j:s.active
+ if(!choices){checkpoint=null;trail=[];flow=null}
+}
+function act(m){
+ if(!choices){checkpoint=JSON.stringify(s);trail=[m];flow=run(m);resume(flow.next())}
+ else{trail.push(m);resume(flow.next(m.n))}
+}
+function saveState(){return JSON.stringify({base:checkpoint||JSON.stringify(s),trail})}
+function loadState(raw){
+ let data=JSON.parse(raw);s=JSON.parse(data.base)
+ flow=choices=checkpoint=null;trail=[]
+ for(const m of data.trail)act(m)
+}
+
+function moves(){
+ const a=[],p=s.p[s.j],q=s.p[1-s.j]
+ if(s.end)return a
+ if(choices)return choices.items.map((v,n)=>({op:'decision',n}))
+ if(s.prep){
+ for(const i of p.g)a.push({op:'raise',i})
+ p.f.forEach((x,l)=>{if(l===p.f.indexOf(null))for(const i of p.h)for(const d of [false,true])for(const hide of [false,true])a.push({op:'put',l,i,d,hide})})
+ }
+ p.f.forEach((x,l)=>{
+ if(!x||x.used)return
+ for(const side of [s.j,1-s.j])s.p[side].f.forEach((y,k)=>{
+ if(y&&y!==x)a.push({op:'switch',l,side,k})
+ })
+ if(!x.d&&s.turn>1){
+ q.f.forEach((y,k)=>{if(y)a.push({op:'attack',l,k})})
+ if(!protectedBy(q))a.push({op:'attack',l,k:-1})
+ }
+ })
+ a.push({op:'pass'})
+ return a
+}
+const plans=['Hyökkäys','Puolustus','Yhdistelmät','Bluffi']
+function bot(){
+ const j=s.j,p=s.p[j],q=s.p[1-j],own=field(j),enemy=field(1-j)
+ const plan=s.plan??2,rush=plan===0,guard=plan===1,combo=plan===2,bluff=plan===3
+ const threats=enemy.filter(x=>!x.d),ready=own.filter(x=>!x.used&&!x.d)
+ const open=!protectedBy(q),risk=!protectedBy(p),fog=visible(2)
+ const value=i=>[22,20,20,8,16,24,3,14,7,36,14,27,19,25,17,26,13,16][i]
+ const rank=(list,score,noise=0.4)=>list.map(m=>[m,score(m)+Math.random()*noise]).sort((a,b)=>b[1]-a[1])[0][0]
+ const options=moves()
+ const ahead=own.length>enemy.length&&ready.length>=threats.length
+ const cycling=s.log.slice(0,22).filter(line=>line.includes('Suora isku!')).length>=3
+ const foeGuard=enemy.filter(z=>z.hide||z.d)
+ const hiddenAttack=enemy.some(z=>z.hide&&!z.d)
+ if(choices)return rank(options,m=>{
+ const {score,value:v}=choices.items[m.n],t=choices.title
+ if(t.startsWith('Kekäle')&&v&&v.i!=null){
+ if(v.i===15&&p.h.includes(9))return v.d?95:90
+ if(v.i===9&&!v.d)return 80
+ if(v.i===11&&!v.d)return 60
+ }
+ if(typeof v==='number'){
+ if(/Suora osuma|Poista|poistopakkaan/.test(t))return 60-value(v)
+ return value(v)+(v===1&&threats.length?12:0)
+ }
+ if(v&&v.j!=null){
+ if(t.startsWith('Säde'))return v.j!==j?-1:val(v)+(!v.used&&!v.d?12:0)+(v.i===9?18:0)
+ if(t.startsWith('Kipinä')&&v.j!==j)return value(v.i)+(!v.d?8:0)
+ if(t.startsWith('Laava'))return 60-value(v.i)
+ if(/Naali|Otava|Kuura|Kelo/.test(t)){
+ if(fog)return v.j===j?-30:20
+ const delta=v.hide&&v.j!==j?0:(v.d?1:-1)*(C[v.i].a-C[v.i].b)
+ return v.j===j?delta+(risk&&!v.d?8:0):-delta+(v.d&&!v.hide&&ready.length?10:0)
+ }
+ }
+ if(v&&v.i!=null&&v.j==null)return score+(!v.d&&v.i===9?15:0)+(v.i===15&&!v.hide?10:0)
+ return score
+ })
+ const winning=options.find(m=>m.op==='attack'&&m.k===-1&&(!q.h.length||q.h.length===1&&p.f[m.l].i===9))
+ if(winning)return winning
+ // Jokaisella suunnitelmalla on useampi avaus. Kortin asento ja näkyvyys valitaan yhdessä.
+ if(s.prep&&s.turn<=2&&!own.length){
+ const decks=j===s.t?[
+ [[0,0,1],[5,0,1],[2,0,1]],
+ [[1,1,1],[3,1,1],[1,1,0]],
+ [[2,1,0],[4,0,1],[7,1,1]],
+ [[8,1,1],[7,0,1],[4,1,1]]
+ ]:[
+ [[9,0,1],[11,0,1],[13,0,1]],
+ [[10,1,1],[14,1,1],[13,1,1]],
+ [[15,1,0],[13,1,0],[15,1,1]],
+ [[12,1,1],[11,0,1],[13,0,1]]
+ ]
+ const candidates=decks[plan].map(([i,d,h])=>options.find(m=>m.op==='put'&&m.i===i&&m.d===!!d&&m.hide===!!h))
+ if(s.turn===1)return candidates[Math.floor(Math.random()*candidates.length)]
+ if(j!==s.t&&hiddenAttack&&!guard&&!bluff)return options.find(m=>m.op==='put'&&m.i===17&&m.d&&!m.hide)
+ if(j!==s.t&&hiddenAttack&&guard)return options.find(m=>m.op==='put'&&m.i===10&&m.d&&m.hide)
+ if(j===s.t&&j===s.second&&enemy.some(z=>z.d&&!z.hide)&&!guard)return options.find(m=>m.op==='put'&&m.i===5&&!m.d&&!m.hide)
+ if(open)return rank(options.filter(m=>m.op==='put'&&!m.d),m=>(m.i===9?42:C[m.i].a)+(m.hide?3:0)+(candidates.includes(m)?6:0),6)
+ if(enemy.some(z=>!z.hide&&val(z)<24))return rank(options.filter(m=>m.op==='put'&&!m.d),m=>C[m.i].a+(m.hide?2:0)+(m.i===9?5:0),4)
+ return rank(candidates,m=>m.d?(guard?6:0):(rush?7:0),5)
+ }
+ function score(m){
+ const {op,i,l,k}=m,x=p.f[l],y=q.f[k]
+ if(op==='pass')return 0
+ if(op==='raise'){
+ if(ahead&&p.h.length&&own.length>=2&&!cycling)return 32+value(i)*.45+(guard?7:0)
+ if(cycling&&i===6&&!p.h.length&&threats.length===1)return 180
+ if(!p.h.length)return 100+value(i)+(i===1&&threats.length?30:0)
+ if(own.filter(z=>!z.d).length<2)return 4
+ return (p.h.length<=2?39:guard?18:9)+value(i)*.45
+ }
+ if(op==='put'){
+ const c=C[i],atk=own.filter(z=>!z.d).length
+ let n=14+(m.d?c.b:c.a)+(m.hide?(bluff?7:3):0)
+ if(!m.hide&&!m.d&&risk&&!open&&i!==5&&i!==13)n-=6
+ if(m.hide&&bluff&&[7,8,11,12].includes(i))n+=8
+ if(i===2&&!m.hide&&enemy.length>own.length&&own.some(z=>!z.used&&val(z)<13))n+=30
+ if(i===10&&m.d&&j===s.second&&p.g.length)n+=12
+ if(!m.d)n+=atk<2?19:rush?8:1
+ if(m.d&&guard&&risk&&atk)n+=15
+ if(!m.d&&open&&i===9)n+=22
+ if(!m.hide&&i===15&&p.h.length>=3)n+=combo?31:16
+ if(!m.hide&&i===13&&ready.length)n+=combo?23:14
+ if(i===17&&m.d&&!m.hide&&p.h.length>=4&&s.turn>2&&p.h.includes(9)&&open)n+=55
+ if(i===0&&!m.hide&&p.g.length&&board().length%2===0)n+=11
+ if(i===5&&!m.hide&&j===s.second&&enemy.some(z=>z.d&&!z.hide))n+=13
+ if(p.h.length===1&&!m.hide&&!m.d&&risk)n-=30
+ return n
+ }
+ if(op==='attack'){
+ if(y&&cycling&&threats.length===1&&!y.d&&!y.hide&&val(x)>=val(y))return 48
+ if(!y)return x.i===9?27:q.h.length<3?23:rush?17:13
+ const a=val(x)+(x.hide&&visible(15)&&j!==s.t?6:0)
+ if(y.hide)return a>=24?14:a>=18?8:x.i===11?7:bluff&&x.i===8?4:-3
+ const diff=a-val(y)
+ if(diff>0)return 18+value(y.i)*.23+(y.d?3:0)
+ if(x.i===11&&enemy.some(z=>!z.hide&&z!==y))return 12
+ return diff===0?6+(value(y.i)-value(x.i))*.24:-8
+ }
+ const z=s.p[m.side].f[k]
+ if(fog)return m.side!==j&&(!z.hide&&value(z.i)>value(x.i)||x.i===8)?12:-8
+ if(m.side===j)return z.d&&!z.used&&C[z.i].a>C[z.i].b&&s.turn>1&&x.d===false&&val(x)<12?8:-6
+ if(z.hide)return -5
+ if(cycling&&!z.d&&threats.length===1&&own.length===1)return 27
+ if(z.d&&foeGuard.length===1&&ready.some(r=>r!==x)&&s.turn>1)return 17+(combo?3:0)
+ const gain=val(z)-(z.d?C[z.i].a+z.da:C[z.i].b+z.db)
+ if(z.d&&ready.some(r=>r!==x)&&enemy.filter(r=>r.d||r.hide).length===1&&q.h.length<=1)return 35
+ if(gain>0&&(!x.d||C[x.i].a>=C[x.i].b))return gain*.55+(combo?3:0)
+ return -2
+ }
+ return rank(options,score,1.8)
+}
+
+const $=id=>document.getElementById(id),key='revontulet04'
+let selected=null,position=0,all=[],timer,saved=true
+function modal(body){
+ hideTip()
+ $('popup').innerHTML=body+'<button onclick="closeBox()">Sulje</button>'
+ $('popup').showModal()
+}
+function closeBox(){$('popup').close()}
+function choose(){
+ const box=$('popup')
+ box.innerHTML=`<form class="setup" onsubmit="event.preventDefault();beginMatch(this)">
+ <h2>Uusi ottelu</h2>
+ <fieldset><legend>Valitse joukkueesi</legend><div class="options">
+ <label><input type="radio" name="team" value="0" checked>Pohjoinen</label>
+ <label><input type="radio" name="team" value="1">Etelä</label></div></fieldset>
+ <fieldset><legend>Valitse aloittaja</legend><div class="options starter">
+ <label><input type="radio" name="starter" value="0" checked>Minä</label>
+ <label><input type="radio" name="starter" value="1">Tietokone</label>
+ <label><input type="radio" name="starter" value="2">Arvotaan</label></div></fieldset>
+ <div class="buttons"><button type="button" onclick="closeBox()">Peruuta</button><button type="submit" class="mint">Aloita ottelu</button></div></form>`
+ box.showModal()
+}
+function beginMatch(form){
+ const choice=Number(form.elements.starter.value)
+ fresh(Number(form.elements.team.value),choice===2?Math.floor(Math.random()*2):choice)
+}
+function fresh(t,first=0){clearTimeout(timer);closeBox();undoSteps=[];selected=null;position=0;init(t,first);draw()}
+function catalog(){modal('<h2>Korttien kyvyt</h2>'+C.map((c,i)=>(i%9?'':'<h3>'+teams[i/9]+'</h3>')+'<p>'+detail(i)+'</p>').join(''))}
+function help(){modal(`<h2>Revontulet · 0.5</h2>
+<p>Kone arpoo uuden ottelun alussa strategian ja sovittaa siirtonsa pelitilanteeseen. Strategia paljastuu ottelun päättyessä.</p><p><b>Peru siirto</b> palauttaa tilanteen ennen viimeisintä omaa toimintoa, myös koneen sen jälkeen tekemät siirrot. Voit perua myös vuoron päättämisen tai erikoiskyvyn valinnan. Uusi ottelu tyhjentää perumishistorian.</p><p>Vie hiiri kortin päälle tai pidä sormea kortilla nähdäksesi sen kyvyn. Napauta muualle sulkeaksesi vihjeen.</p><p>Kenttäkortin vasemman reunan punaiset miekat tarkoittavat hyökkäystä ja oikean reunan sininen kilpi puolustusta. Piilokortti suojaa kummassakin asennossa.</p><p>Paljastus tapahtuu, kun pelaat kortin näkyviin tai piilokortti tulee näkyviin. Pelkkä asennonvaihto ei paljasta korttia. Kädestä poistaminen ja kentällä tuhoutuminen ovat eri tapahtumia. Valitse Ohita, jos et halua käyttää vapaaehtoista kykyä.</p><p>Vain aloittajan ensimmäisellä vuorolla on hyökkäyskielto. Toinen pelaaja voi hyökätä heti. Peli päättyy, kun suoran osuman saaneella ei ole käsikorttia poistettavaksi.</p>
+<h3>Valmistelu</h3><p>Pelaa yksi kortti valitsemalla kädestä kortti ja sitten sen asento. Voit sen sijaan palauttaa yhden poistopakan kortin. Kenttätoiminto päättää valmistelun.</p>
+<p>Piilokortin asento näkyy. Sen arvot ja nimi paljastuvat taistelussa. Kortit pysyvät kentällä. Sijainnilla ei ole merkitystä.</p>
+<h3>Yksi toiminto korttia kohti</h3><p>Valitse oma kenttäkortti. Jokainen saa toimia kerran, myös juuri pelattu kortti. Voit valita saman kortin usean asennonvaihdon kohteeksi. Kohteena oleminen ei kuluta omaa toimintoa. Voit päättää vuoron etuajassa.</p>
+<p><b>Isku.</b> Hyökkäysasennosta voit valita minkä tahansa vastustajan kortin. Suora isku on mahdollinen vain, kun vastustajalla ei ole puolustajia eikä piilokortteja. Osuman saanut valitsee käsikortin poistopakkaan.</p>
+<p><b>Asennonvaihto</b> muuttaa yhden kortin hyökkäysasennosta puolustukseen tai päinvastoin. <b>Parivaihto</b> tekee tämän kahdelle kortille. Valitse toinen oma tai vastustajan kortti. Molemmat vaihtavat hyökkäyksestä puolustukseen tai päinvastoin. Piilokortit pysyvät salassa. Vain aloittava kortti käyttää toimintonsa.</p>
+<p>Huuru tuhoaa kortit vasta asennonvaihdon jälkeen. Esimerkiksi Kipinän kyky käynnistyy, jos uusi asento on hyökkäys.</p><p>Samanaikaisista kyvyistä ratkaistaan ensin vuorossa olevan pelaajan kyvyt. Kumpikin valitsee omien kykyjensä järjestyksen. Uusi vaikutus käsitellään ennen kesken jääneen jatkamista.</p><p>Taistelussa verrataan kummankin kortin asennon mukaista arvoa lisineen. Vasen luku on hyökkäys, oikea puolustus. Heikompi poistuu, tasatilanteessa molemmat. Myös nämä kortit voi palauttaa.</p>`)}
+function button(txt,fn,cl=''){return '<button class="'+cl+'" onclick="'+fn+'">'+txt+'</button>'}
+function press(m,label,cl=''){return button(label,'go('+all.indexOf(m)+')',cl)}
+function pick(a,i){if(choices||s.j||s.end){modal('<p>'+detail(i)+'</p>');return}selected={a,i};draw()}
+function stance(n){position=n;draw()}
+let undoSteps=[]
+function undoMove(){
+ if(!undoSteps.length)return
+ clearTimeout(timer)
+ const step=undoSteps.pop()
+ loadState(step.raw)
+ selected=step.selected;position=0
+ draw()
+}
+function go(n){
+ if(s.j||!all[n])return
+ undoSteps.push({raw:saveState(),selected});if(undoSteps.length>50)undoSteps.shift()
+ act(all[n]);selected=null;position=0;draw()
+}
+function card(i,side,fn,x,active){
+ const hidden=x?.hide&&side===1,c=C[i],name=hidden?'Piilo '+(s.p[side].f.indexOf(x)+1):c.name
+ const marker=x?'<small class="mode '+(x.d?'guard':'attack')+'"><svg viewBox="0 0 24 24" role="img" aria-label="'+(x.d?'Puolustus':'Hyökkäys')+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(x.d?'<path fill="currentColor" fill-opacity=".26" d="M12 2 21 5v6q0 7-9 11Q3 18 3 11V5Z"/><path d="M12 6v11"/>':'<path d="M4 20 7 17 20 4l1-2-4 1L6 15M3 14l7 7M20 20l-7-7M9 10 3 4 3 2l4 1 4 5M14 21l7-7"/>')+'</svg><i>'+(x.hide?'◈':'')+(!side&&x.used&&!s.j?' ✓':'')+'</i></small>':''
+ return button(marker+'<b>'+name+'</b>'+icon(hidden?9:c.k)+'<span>'+(hidden?'?  /  ?':'⚔ '+(c.a+(x?.da||0))+' ⛨ '+(c.b+(x?.db||0)))+'</span>',fn,'card '+((side^s.t)?'warm':'cold')+(active?' focus':'')+(x?.hide?' veil':'')).replace('<button ',hidden?'<button ':'<button data-tip="'+i+'" ')
+}
+let tipOwner=null,tipDelay,held=null,blockTap=null
+function hideTip(){
+ clearTimeout(tipDelay)
+ if(tipOwner)tipOwner.removeAttribute('aria-describedby')
+ tipOwner=null;held=null;$('cardtip').hidden=true
+}
+function showTip(el){
+ if(!el.isConnected||$('popup').open)return
+ const tip=$('cardtip'),r=el.getBoundingClientRect()
+ tip.innerHTML=detail(Number(el.dataset.tip))
+ tip.hidden=false;tipOwner=el;el.setAttribute('aria-describedby','cardtip')
+ const w=tip.offsetWidth,h=tip.offsetHeight
+ const left=Math.max(10,Math.min(innerWidth-w-10,r.left+(r.width-w)/2))
+ const y=r.top>h+18?r.top-h-8:r.bottom+8
+ tip.style.left=left+'px';tip.style.top=Math.max(8,Math.min(innerHeight-h-8,y))+'px'
+}
+function bindTips(){
+ const game=$('game'),cardAt=e=>e.target.closest('button[data-tip]')
+ game.addEventListener('pointerover',e=>{
+ const el=cardAt(e)
+ if(e.pointerType!=='mouse'||!el||el.contains(e.relatedTarget))return
+ hideTip();tipDelay=setTimeout(()=>showTip(el),300)
+ })
+ game.addEventListener('pointerout',e=>{
+ const el=cardAt(e)
+ if(e.pointerType==='mouse'&&el&&!el.contains(e.relatedTarget))hideTip()
+ })
+ document.addEventListener('pointerdown',e=>{
+ hideTip();blockTap=null
+ const el=cardAt(e)
+ if(!el||e.pointerType==='mouse'||!e.isPrimary)return
+ held={x:e.clientX,y:e.clientY}
+ tipDelay=setTimeout(()=>{showTip(el);blockTap=el},480)
+ },true)
+ game.addEventListener('pointermove',e=>{
+ if(held&&Math.hypot(e.clientX-held.x,e.clientY-held.y)>12)hideTip()
+ })
+ document.addEventListener('pointerup',()=>{held=null;clearTimeout(tipDelay)},true)
+ document.addEventListener('pointercancel',hideTip,true)
+ game.addEventListener('contextmenu',e=>{if(cardAt(e))e.preventDefault()})
+ game.addEventListener('click',e=>{
+ if(blockTap&&blockTap.contains(e.target)&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();blockTap=null}
+ },true)
+ game.addEventListener('focusin',e=>{const el=cardAt(e);if(el&&el.matches(':focus-visible')&&!held&&!blockTap){hideTip();showTip(el)}})
+ game.addEventListener('focusout',e=>{if(e.target===tipOwner)hideTip()})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()})
+ window.addEventListener('scroll',hideTip,true)
+ window.addEventListener('resize',hideTip)
+ window.addEventListener('blur',hideTip)
+}
+if(typeof window!=='undefined')bindTips()
+function detail(i){return '<b>'+C[i].name+'</b> · '+C[i].a+' / '+C[i].b+' · '+C[i].text}
+function info(side,l){
+ let x=s.p[side].f[l]
+ modal('<h2>Kortti</h2><p>'+(side&&x.hide?'Kortti on piilossa.':detail(x.i))+'</p>')
+}
+function pile(side){
+ const p=s.p[side]
+ modal('<h2>Poistopakka</h2>'+ (p.g.map(i=>'<p>'+detail(i)+'</p>').join('')||'Ei kortteja'))
+}
+function historyBox(){modal('<h2>Ottelun kulku</h2>'+s.log.map(t=>'<p>'+t+'</p>').join(''))}
+function draw(){
+ hideTip()
+ clearTimeout(timer)
+ try{
+ const state={...JSON.parse(saveState()),rules:47}
+ for(;;){
+ try{localStorage.setItem(key,JSON.stringify({...state,undoSteps}));saved=true;break}
+ catch(err){if(!undoSteps.length||err.name!=='QuotaExceededError')throw err;undoSteps.shift()}
+ }
+ }catch{saved=false}
+ all=moves()
+ const left=new Set(all.filter(m=>m.op==='attack'||m.op==='switch').map(m=>m.l)).size
+ let p=s.p[0],q=s.p[1],human=!choices&&!s.j&&!s.end,hit=s.hit&&human
+ const ready=human&&!hit&&s.prep,idx=selected?.i,hand=selected?.a==='h',field=selected?.a==='f'
+ let head=s.end||(hit?'Valitse menetettävä kortti':s.j?'Kone pelaa…':s.prep?'Valmistelu':left?'Valitse kenttäkortti':'Päätä vuoro')
+ let desc=hit?'Suora osuma. Valitse kortti kädestä ja vahvista.':s.j?'':s.end?'':s.prep?'Pelaa kortti kädestä tai palauta kortti poistopakasta.':left?'Valitse oma kortti kentältä.':'Toiminnot käytetty.'
+ if(s.end)desc='Koneen strategia · '+plans[s.plan??2]
+ let actions=''
+ if(human&&hand){
+ desc=detail(idx)
+ if(hit)actions=press(all.find(m=>m.i===idx),'Menetä '+C[idx].name,'amber')
+ else if(ready&&p.f.includes(null)){
+ actions=all.filter(m=>m.op==='put'&&m.i===idx).map(m=>press(m,(m.hide?'◈ Piilo · ':'')+(m.d?'Puolustus':'Hyökkäys'),m.hide?'':'mint')).join('')
+ head='Valitse asento'
+ }else desc+=ready?' Kenttä on täynnä.':' Voit pelata kortin seuraavalla vuorolla.'
+ }
+ if(human&&field&&!hit){
+ let x=p.f[idx];desc=detail(x.i)
+ head=C[x.i].name
+ let options=all.filter(m=>m.l===idx&&m.op!=='put')
+ function label(j,k){let z=s.p[j].f[k];return j&&z.hide?'Piilo '+(k+1):C[z.i].name}
+ let attacks=options.filter(m=>m.op==='attack'),sw=options.filter(m=>m.op==='switch')
+ if(attacks.length)actions+='<b class="group">Hyökkää</b>'+attacks.map(m=>press(m,m.k===-1?'Suora isku':label(1,m.k),'amber')).join('')
+ if(sw.length)actions+='<b class="group">Parivaihto · valitse toinen kortti</b>'+sw.map(m=>press(m,(m.side?'Kone · ':'Oma · ')+label(m.side,m.k))).join('')
+ if(x.used)desc+=' Kortti on jo toiminut.'
+ else if(!left)desc+=' Ei mahdollisia toimintoja.'
+ else if(!sw.length)desc+=' Vaihtoon tarvitaan toinen kortti.'
+ }
+ if(choices){head=s.j?'Kone valitsee…':'Valitse';desc=choices.title;actions=s.j?'':all.map(m=>press(m,choices.items[m.n].label,choices.items[m.n].value===null?'':'mint')).join('')}
+ if(human&&!hit&&s.turn===1)desc+=' Kone voi hyökätä heti. Puolustaja tai piilokortti estää suoran iskun.'
+ if(ready&&!hand&&!field)actions=all.filter(m=>m.op==='raise').map(m=>press(m,'Palauta '+C[m.i].name)).join('')
+ if(ready&&selected)actions+=button('Peru valinta','selected=null;draw()')
+ function row(j){
+ return s.p[j].f.map((x,l)=>{
+ if(x)return card(x.i,j,j||!human||hit?'info('+j+','+l+')':"pick('f',"+l+")",x,!j&&field&&idx===l)
+ return ''
+ }).join('')||'<div class="slot">Ei kenttäkortteja</div>'
+ }
+ function bar(j){return '<div class="bar '+((s.t^j)?'warm':'cold')+'"><b>'+(j?'Kone':'Sinä')+' · '+teams[s.t^j]+'</b><span>'+(protectedBy(s.p[j])?'Suojattu':'Avoin')+' · Kädessä '+s.p[j].h.length+'</span>'+button('Poistopakka '+s.p[j].g.length,'pile('+j+')')+'</div>'}
+ $('game').innerHTML=`<div class=top><div><small>VUORO ${s.turn} · TOIMINTAVALMIITA KORTTEJA ${left}</small><h2>${head}</h2></div><div class="turnbuttons"><button onclick="undoMove()" ${undoSteps.length?'':'disabled'}>↶ Peru siirto</button>${s.end?button('Uusi peli','choose()','mint'):human&&!hit?press(all.at(-1),'Päätä vuoro','mint'):''}</div></div>
+ <div class=layout><section>${bar(1)}<div class=board>${row(1)}</div><div class=divide>✧</div><div class=board>${row(0)}</div>${bar(0)}</section>
+ <aside><div class="controls${human&&!hit&&(hand||field)?' selected-card':''}"><div class="description">${desc}</div><nav class="${ready&&hand&&p.f.includes(null)?'positions':''}">${actions}</nav></div>
+ <div class=events aria-live=polite>${s.log.slice(0,4).map(t=>'<p>'+t+'</p>').join('')}</div></aside></div>
+ <div class=hand>${p.h.map(i=>card(i,0,"pick('h',"+i+")",null,hand&&idx===i)).join('')||'Käsi on tyhjä.'}</div>
+ <footer>${saved?'':'Tallennus ei käytettävissä'} ${button('Tapahtumat','historyBox()')} <span>◈ Piilossa　✓ Käytetty</span></footer>`
+ if(s.j&&!s.end)timer=setTimeout(()=>{if($('popup').open){draw();return}act(bot());selected=null;draw()},680)
+}
+function start(data){C=data;try{let raw=localStorage.getItem(key);if(raw){const old=JSON.parse(raw);if(old.rules===47){loadState(raw);undoSteps=old.undoSteps||[]}else{loadState(JSON.stringify({base:old.base,trail:[]}));if(old.trail.length)note('Päivitys · Jatka viimeistä valintaketjua alusta.')}}else init(0)}catch{init(0)}draw()}
+
+
+fetch('cards.json').then(r=>r.json()).then(start).catch(()=>$('game').textContent='Avaa peli verkkopalvelimelta tai käytä Revontulet-0.5.html-tiedostoa.')
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
+</script></html>
